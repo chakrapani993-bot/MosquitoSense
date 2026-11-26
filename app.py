@@ -202,6 +202,12 @@ elif page=="Train Random Forest":
                 with open(MODEL_PATH,"wb") as f: pickle.dump(clf,f)
                 st.session_state.model=clf
                 st.success(f"Model trained and saved using {len(y)} valid audio samples.")
+                st.download_button(
+    "Download Trained Model",
+    data=MODEL_PATH.read_bytes(),
+    file_name="random_forest.pkl",
+    mime="application/octet-stream"
+)
                 cols=st.columns(4)
                 for col,(k,v) in zip(cols,metrics.items()): col.metric(k,f"{v*100:.1f}%")
                 st.caption(f"Training samples: {len(ytr)} | Held-out test samples: {len(yte)}")
